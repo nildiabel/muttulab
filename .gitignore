@@ -1,4 +1,10 @@
 node_modules
 dist
+coverage
 .env
-*.local
+.env.local
+*.log
+.expo
+expo-env.d.ts
+/apps/mobile/ios
+/apps/mobile/android
