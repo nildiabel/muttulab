@@ -1,0 +1,289 @@
+[
+  {
+    "id": "oli-coco",
+    "plataforma": "instagram",
+    "miniatura": "gota",
+    "text": "Adeu a la crema! Jo només faig servir oli de coco i la pell em queda genial.",
+    "afirmacio": "L’oli de coco substitueix la crema solar",
+    "explicacio": "L’afirmació convida a deixar la crema i no indica cap font. Un oli de cuina no porta un factor de protecció declarat com el d’una crema solar.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-16"
+  },
+  {
+    "id": "reaplicar",
+    "plataforma": "tiktok",
+    "miniatura": "rellotge",
+    "text": "Truc de platja: posa’t una alarma per tornar-te a posar crema.",
+    "afirmacio": "La crema solar s’ha de tornar a aplicar durant el dia",
+    "explicacio": "És una afirmació concreta, amb font d’exemple, i reforça un hàbit de protecció sense prometre res absolut.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-15"
+  },
+  {
+    "id": "ennuvolat",
+    "plataforma": "x",
+    "miniatura": "nuvol",
+    "text": "Avui núvols, o sigui que la crema es queda a casa.",
+    "afirmacio": "Si està ennuvolat no cal protegir-se",
+    "explicacio": "Desaconsella protegir-se i no cita cap font. Els núvols no aturen tota la radiació ultraviolada.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": true,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici C",
+    "data": "2026-12-14"
+  },
+  {
+    "id": "ombra-migdia",
+    "plataforma": "instagram",
+    "miniatura": "sol",
+    "text": "Al migdia, ruta per l’ombra. La meva pell ho agraeix.",
+    "afirmacio": "Buscar l’ombra al migdia redueix l’exposició al sol",
+    "explicacio": "És concreta i prudent: parla de reduir l’exposició, no d’eliminar-la.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-13"
+  },
+  {
+    "id": "capsules",
+    "plataforma": "tiktok",
+    "miniatura": "capsula",
+    "text": "Una càpsula al matí i ja puc estar al sol tot el dia sense crema!",
+    "afirmacio": "Unes càpsules permeten estar al sol sense crema",
+    "explicacio": "Promet un resultat absolut i convida a deixar altres mesures de protecció.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-12"
+  },
+  {
+    "id": "pell-fosca",
+    "plataforma": "instagram",
+    "miniatura": "mirall",
+    "text": "Tinc la pell fosca, a mi el sol no em fa res.",
+    "afirmacio": "La pell fosca no necessita protecció",
+    "explicacio": "Generalitza i desaconsella protegir-se. Tots els tons de pell poden patir danys pel sol.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisor fictici C",
+    "data": "2026-12-11"
+  },
+  {
+    "id": "gorra",
+    "plataforma": "x",
+    "miniatura": "gorra",
+    "text": "Gorra d’ala ampla: cara, orelles i clatell coberts.",
+    "afirmacio": "Una gorra d’ala ampla cobreix més zones que una visera",
+    "explicacio": "És una comparació concreta, fàcil de comprovar i que suma protecció.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-10"
+  },
+  {
+    "id": "call-solar",
+    "plataforma": "tiktok",
+    "miniatura": "sol",
+    "text": "Setmana 1 fent call solar: deu minuts més cada dia.",
+    "afirmacio": "Cal fer «call solar» per preparar la pell",
+    "explicacio": "Anima a exposar-se cada vegada més i no indica cap font consultable.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": true,
+      "proteccio": false,
+      "consulta": false
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-09"
+  },
+  {
+    "id": "ulleres",
+    "plataforma": "instagram",
+    "miniatura": "ulleres",
+    "text": "Abans de comprar ulleres de sol, mira’n l’etiqueta.",
+    "afirmacio": "Les ulleres de sol han d’indicar la protecció UV",
+    "explicacio": "Dona una indicació concreta i útil per triar, sense parlar de cap marca.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici C",
+    "data": "2026-12-08"
+  },
+  {
+    "id": "un-cop",
+    "plataforma": "x",
+    "miniatura": "crema",
+    "text": "Crema a les 8 del matí i llestos fins a la nit.",
+    "afirmacio": "Amb una aplicació de crema n’hi ha prou per a tot el dia",
+    "explicacio": "Promet una durada absoluta. La suor, l’aigua i el fregament fan que la crema s’hagi de renovar.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-07"
+  },
+  {
+    "id": "roba",
+    "plataforma": "tiktok",
+    "miniatura": "fulla",
+    "text": "Camisa lleugera de màniga llarga: la meva protecció preferida.",
+    "afirmacio": "La roba que cobreix la pell també protegeix del sol",
+    "explicacio": "Explica una mesura complementària sense desaconsellar les altres.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-06"
+  },
+  {
+    "id": "llimona",
+    "plataforma": "instagram",
+    "miniatura": "gota",
+    "text": "Suc de llimona i sol per treure les taques en una setmana.",
+    "afirmacio": "El suc de llimona amb sol elimina les taques de la pell",
+    "explicacio": "Promet un resultat ràpid i pot irritar la pell si després hi toca el sol. Una taca que canvia l’ha de mirar un metge.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": false
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisor fictici C",
+    "data": "2026-12-05"
+  },
+  {
+    "id": "natural",
+    "plataforma": "x",
+    "miniatura": "fulla",
+    "text": "Si és natural, no pot fer mal a la pell.",
+    "afirmacio": "Un cosmètic natural no pot provocar al·lèrgies",
+    "explicacio": "És una generalització sense font. «Natural» no vol dir que no pugui irritar.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-04"
+  },
+  {
+    "id": "quantitat",
+    "plataforma": "tiktok",
+    "miniatura": "crema",
+    "text": "Poca crema és poca protecció. Posa-te’n sense por.",
+    "afirmacio": "Amb massa poca crema es perd protecció",
+    "explicacio": "És concreta, amb font d’exemple, i ajuda a fer servir millor el producte.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-03"
+  }
+]

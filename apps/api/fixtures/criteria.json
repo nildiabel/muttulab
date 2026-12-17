@@ -1,0 +1,30 @@
+{
+  "avis": "Provisional, pendent de validació dermatològica",
+  "criteris": [
+    {
+      "id": "concreta",
+      "titol": "És concreta",
+      "descripcio": "Diu què fa el producte o l’hàbit, i es pot comprovar."
+    },
+    {
+      "id": "font",
+      "titol": "Cita una font consultable",
+      "descripcio": "Indica d’on surt la informació perquè qualsevol la pugui revisar."
+    },
+    {
+      "id": "mesura",
+      "titol": "No promet resultats absoluts",
+      "descripcio": "Evita expressions com «protecció total» o «per a tothom»."
+    },
+    {
+      "id": "proteccio",
+      "titol": "No desaconsella protegir-se",
+      "descripcio": "No convida a deixar l’ombra, la roba, la gorra, les ulleres o la crema."
+    },
+    {
+      "id": "consulta",
+      "titol": "No substitueix un professional",
+      "descripcio": "No diagnostica ni demana deixar un tractament."
+    }
+  ]
+}

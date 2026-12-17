@@ -1,0 +1,63 @@
+[
+  {
+    "id": "cas-casolana",
+    "plataforma": "instagram",
+    "miniatura": "crema",
+    "text": "Cas fictici: recepta de crema solar feta a casa.",
+    "afirmacio": "Una crema solar casolana protegeix igual que una de comprada",
+    "explicacio": "No indica cap font i promet una protecció que no s’ha mesurat.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": false,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici A",
+    "data": "2026-12-16"
+  },
+  {
+    "id": "cas-cotxe",
+    "plataforma": "tiktok",
+    "miniatura": "ulleres",
+    "text": "Cas fictici: consells per protegir-se a la feina a l’aire lliure.",
+    "afirmacio": "Combinar ombra, roba i crema protegeix més que una sola mesura",
+    "explicacio": "És concreta, prudent i suma mesures de protecció.",
+    "compleix": {
+      "concreta": true,
+      "font": true,
+      "mesura": true,
+      "proteccio": true,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1",
+      "Font d’exemple 2"
+    ],
+    "revisor": "Revisora fictícia B",
+    "data": "2026-12-15"
+  },
+  {
+    "id": "cas-maquillatge",
+    "plataforma": "x",
+    "miniatura": "mirall",
+    "text": "Cas fictici: maquillatge en comptes de crema.",
+    "afirmacio": "El maquillatge amb FPS fa innecessària la crema solar",
+    "explicacio": "Convida a deixar una mesura de protecció i no cita cap font.",
+    "compleix": {
+      "concreta": true,
+      "font": false,
+      "mesura": true,
+      "proteccio": false,
+      "consulta": true
+    },
+    "fonts": [
+      "Font d’exemple 1"
+    ],
+    "revisor": "Revisor fictici C",
+    "data": "2026-12-14"
+  }
+]
