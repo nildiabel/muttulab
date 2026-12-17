@@ -1,0 +1,37 @@
+# Recorregut: test inicial > Menú > Mapa > Xat > Perfil > UV.
+# Cal un simulador o emulador amb Expo Go, l'app sense perfil, i:
+#   maestro test -e APP=host.exp.Exponent -e URL=exp://LA_TEVA_IP:8081 apps/mobile/.maestro/recorregut.yaml
+# A Android l'identificador d'Expo Go és host.exp.exponent.
+appId: ${APP}
+---
+- launchApp
+- openLink: ${URL}
+- extendedWaitUntil:
+    visible: 'Benvinguda a uvibe'
+    timeout: 60000
+- tapOn: '.*16 anys.*'
+- tapOn: 'Comença el test'
+- tapOn: 'Com et dius?'
+- inputText: 'Demo'
+- hideKeyboard
+- repeat:
+    while:
+      notVisible: 'Acaba'
+    commands:
+      - scrollUntilVisible:
+          element: 'Continua'
+      - tapOn: 'Continua'
+- scrollUntilVisible:
+    element: 'Acaba'
+- tapOn: 'Acaba'
+- scrollUntilVisible:
+    element: 'Entra a l’app'
+- tapOn: 'Entra a l’app'
+- assertVisible: 'Contingut informatiu'
+- tapOn: 'Mapa.*'
+- assertVisible: 'Trajecte'
+- tapOn: 'Xat.*'
+- assertVisible: 'Equip de dermatòlegs i científics'
+- tapOn: 'Perfil.*'
+- tapOn: 'Obre el sensor UV.*'
+- assertVisible: 'Sensor UV'
