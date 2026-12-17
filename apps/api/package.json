@@ -1,0 +1,25 @@
+{
+  "name": "@muttulab/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "./models": "./src/models.ts",
+    "./enllac": "./src/enllac.ts"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development node --watch-path=src --watch-path=fixtures src/server.ts",
+    "start": "node src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
