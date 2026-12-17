@@ -1,0 +1,16 @@
+name: muttulab
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: dev
+    init: true
+    environment:
+      SEGONS_PER_ESTAT: ${SEGONS_PER_ESTAT:-4}
+    # Només s'hi arriba des d'aquest ordinador: el mòbil hi accedeix a través d'Expo (port 8081).
+    ports:
+      - '127.0.0.1:4000:4000'
+    volumes:
+      - ./apps/api/src:/repo/apps/api/src:ro
+      - ./apps/api/fixtures:/repo/apps/api/fixtures:ro
