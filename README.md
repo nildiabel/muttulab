@@ -1,61 +1,51 @@
-# Marca (nom provisional)
+# MuttuLab
 
-**El sol ~~emb~~ENVelleix.** Prototip web: rutes a peu amb menys sol per la Dreta de l'Eixample i consultes a dermatòlegs i científics sobre productes vistos per internet.
+**El sol ~~emb~~ENVelleix.** Prototip d'app mòbil sobre protecció solar i desinformació cosmètica.
+Totes les dades són simulades. El prototip web anterior és a la branca `main`.
 
-## Estructura
+## Requisits
 
-- `backend/`: servidor Node, amb les dades de prova en memòria (`src/dades.ts`)
-- `frontend/`: aplicació Vue
-  - `src/lib/`: posició del sol, ombres i rutes
-  - `src/vistes/`, `src/Mapa.vue`: interfície
-  - `src/i18n/ca.ts`: tots els textos; per al castellà, crea `es.ts` amb la mateixa forma
-  - `scripts/prepara-mapa.mjs`: genera `public/data/` des d'un extracte d'Overpass
+Node 24, Docker i, al mòbil, Expo Go.
 
-## Engegar-lo
+## Engegar-ho
 
-Cal Node 24 o posterior. La primera vegada, fes `npm install` dins de cada carpeta.
-
-**Per desenvolupar**, en dos terminals:
+Totes les ordres, **des de l'arrel del repositori**:
 
 ```bash
-cd backend && npm run dev     # API a http://localhost:4180
-cd frontend && npm run dev    # obre http://localhost:5173
+npm run setup     # un sol cop
+npm run dev       # API a Docker (en segon pla) i Expo amb túnel i memòria cau neta
 ```
 
-**Per presentar-lo**, amb un sol servidor:
+Escaneja el QR amb la càmera de l'iPhone. No executis `npx expo start` a l'arrel: l'app és a `apps/mobile`
+(`npm run mobile` hi entra sol).
 
-```bash
-cd frontend && npm run build
-cd ../backend && npm start    # obre http://localhost:4180
-```
+| Ordre | Què fa | També |
+|---|---|---|
+| `npm run api` | API a Docker amb recàrrega automàtica | `npm run api:local` (sense Docker) |
+| `npm run mobile` | Expo per la xarxa local, sense túnel | |
+| `npm run tunel` | Com `dev`, però Expo amb túnel i memòria cau neta | Atura abans `dev` (mateix port) |
+| `npm test` | Proves de l'API i de l'app | |
+| `npm run lint` | ESLint, Prettier i tipus | |
+| `npm run reset` | Torna les dades a l'estat inicial | |
+| `npm run atura` | Atura el contenidor | |
 
-El codi d'accés al tauler de professionals surt al terminal del backend. Per fixar-lo, copia `backend/.env.example` a `backend/.env` i omple `CODI_PROFESSIONAL`.
+Amb `make` (`make dev`) o a Windows (`.\tasks.ps1 dev`) és el mateix.
 
-## Hora
+La demo de 3 minuts és a [docs/demo.md](docs/demo.md). El recorregut automàtic és a `apps/mobile/.maestro/`.
 
-L'app fa servir l'hora real de Barcelona i s'actualitza cada minut. De nit no hi ha sol, i les dues rutes són equivalents. Per presentar-la amb sol d'estiu, obre-la amb una hora simulada (la pantalla ho avisa):
+## Túnel
 
-```
-http://localhost:4180/?ara=2026-06-21T14:00
-```
+`npm run dev` publica el servidor d'Expo (i, a través seu, `/api`) en una adreça pública temporal:
+qui la tingui hi pot entrar mentre estigui engegat. Si el mòbil i l'ordinador són a la mateixa Wi-Fi,
+`npm run api:fons && npm run mobile` és més ràpid i no surt a internet.
 
-## Què és real i què és simulat
+## Connexió amb l'API
 
-| Dada | Origen |
-|---|---|
-| Carrers, voreres, edificis i arbres | OpenStreetMap (© col·laboradors d'OpenStreetMap, ODbL) |
-| Alçades | Plantes d'OpenStreetMap × 3,3 m; 18 m si no hi consten |
-| Ombres i rutes | Calculades al navegador segons la posició del sol |
-| Índex UV i cel ennuvolat | **Simulats**: aproximació per l'alçada del sol, no una previsió |
-| Consultes inicials | **Simulades** |
-| Fitxes | Esborranys sense veredicte, pendents de revisió científica |
+L'app crida `/api` al mateix servidor d'Expo, que ho reenvia al port 4000 de l'ordinador.
+Només cal que el mòbil arribi al port d'Expo. Si vols apuntar a un altre lloc, mira `apps/mobile/.env.example`.
 
-Les consultes, les respostes i els canvis a les fitxes són en memòria: **es perden en reiniciar el servidor**.
+### WSL2
 
-## Privacitat
-
-El fototip es desa només al dispositiu, amb consentiment. Les rutes i la ubicació es processen al navegador i no s'envien.
-
-## Abans d'obrir-lo a usuaris reals
-
-Falten la previsió d'UV real amb llicència comercial, comptes verificats per a cada professional (ara hi ha un sol codi compartit), emmagatzematge permanent, límit d'intents i d'enviaments, i una revisió legal.
+Cal el mode de xarxa `mirrored`. Si Expo diu que el port 8081 està ocupat, sol ser una redirecció antiga
+de Windows. Comprova-ho amb `netsh interface portproxy show all`.
+El tallafoc d'Hyper-V ha de permetre el port que faci servir Expo.

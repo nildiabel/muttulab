@@ -1,0 +1,37 @@
+{
+  "name": "muttulab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "npm install && docker compose build api",
+    "dev": "npm run api:fons && npm run tunel -w @muttulab/mobile",
+    "api": "docker compose up api",
+    "api:fons": "docker compose up -d --wait api",
+    "api:local": "npm run dev -w @muttulab/api",
+    "atura": "docker compose down",
+    "mobile": "npm run start -w @muttulab/mobile",
+    "tunel": "npm run api:fons && npm run tunel -w @muttulab/mobile",
+    "test": "npm run test --workspaces",
+    "lint": "eslint . && prettier --check . && npm run typecheck --workspaces",
+    "format": "prettier --write .",
+    "reset": "node -e \"fetch('http://127.0.0.1:4000/dev/reset',{method:'POST'}).then(async r=>{console.log(r.status,await r.text());process.exit(r.ok?0:1)},()=>{console.error('API apagada');process.exit(1)})\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
