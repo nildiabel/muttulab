@@ -45,7 +45,15 @@ beforeEach(async () => {
     if (apagada) throw new Error('sense xarxa')
     let cos: unknown = url.endsWith('/routes') ? routes : url.endsWith('/posts') ? posts : enviaments
     if (o?.body) {
-      const e = { ...JSON.parse(o.body), id: '1', plataforma: 'instagram', creat: '', estat: 'enviat', resposta: null }
+      const e = {
+        ...JSON.parse(o.body),
+        id: '1',
+        conversa: '1',
+        plataforma: 'instagram',
+        creat: '',
+        estat: 'enviat',
+        resposta: null,
+      }
       enviaments = [e]
       cos = e
     }
@@ -55,6 +63,12 @@ beforeEach(async () => {
   usePerfil.setState({ perfil: null, carregat: true })
 })
 
+/** Obre un desplegable i tria una opció. */
+async function tria(u: ReturnType<typeof userEvent.setup>, desplegable: RegExp, opcio: RegExp | string) {
+  await u.press(screen.getByRole('button', { name: desplegable }))
+  await u.press(screen.getByRole('radio', { name: opcio }))
+}
+
 const obre = async (initialUrl = '/', perfil = true) => {
   if (perfil) usePerfil.setState({ perfil: { nom: 'Prova' } })
   await renderRouter('./src/app', { initialUrl })
@@ -63,7 +77,7 @@ const obre = async (initialUrl = '/', perfil = true) => {
 
 test('el test inicial crea el perfil i el desa al dispositiu', async () => {
   const u = await obre('/', false)
-  expect(await screen.findByText('Benvinguda a uvibe')).toBeOnTheScreen()
+  expect(await screen.findByText('Benvinguda a Uvibe')).toBeOnTheScreen()
   await u.press(screen.getByRole('checkbox', { name: /16 anys/ }))
   await u.press(screen.getByRole('button', { name: 'Comença el test' }))
   expect(screen.getByRole('button', { name: 'Continua' })).toBeDisabled()
@@ -84,7 +98,7 @@ test('en tornar a obrir, el test no es repeteix', async () => {
   await act(() => usePerfil.persist.rehydrate())
   await obre('/', false)
   expect(await screen.findByText('Contingut informatiu')).toBeOnTheScreen()
-  expect(screen.queryByText('Benvinguda a uvibe')).not.toBeOnTheScreen()
+  expect(screen.queryByText('Benvinguda a Uvibe')).not.toBeOnTheScreen()
 })
 
 test('editar el perfil desa els canvis', async () => {
@@ -98,10 +112,10 @@ test('editar el perfil desa els canvis', async () => {
 test('els filtres del feed funcionen', async () => {
   const u = await obre()
   expect(await screen.findByText('Afirmació a')).toBeOnTheScreen()
-  await u.press(screen.getByRole('radio', { name: 'TikTok' }))
+  await tria(u, /^Xarxa social/, 'TikTok')
   expect(screen.queryByText('Afirmació a')).not.toBeOnTheScreen()
   expect(screen.getByText('Afirmació b')).toBeOnTheScreen()
-  await u.press(screen.getByRole('radio', { name: 'Certificat MuttuLab' }))
+  await tria(u, /^Segell/, 'Certificat MuttuLab')
   expect(screen.getByText('No hi ha publicacions amb aquests filtres.')).toBeOnTheScreen()
 })
 
@@ -113,7 +127,8 @@ test('amb l’API apagada es mostra l’error', async () => {
 
 test('canviar l’hora canvia la ruta', async () => {
   const u = await obre('/mapa')
-  await u.press(await screen.findByRole('radio', { name: /Sol a Metro Joanic/ }))
+  await screen.findByRole('button', { name: /^Trajecte/ })
+  await tria(u, /^Trajecte/, /Sol → Metro Joanic/)
   await u.press(screen.getByRole('radio', { name: /Matí/ }))
   const dibuix = () => screen.getAllByTestId('linia').map((l) => l.props.accessibilityHint)
   const abans = dibuix()
@@ -121,23 +136,34 @@ test('canviar l’hora canvia la ruta', async () => {
   expect(dibuix()).not.toEqual(abans)
 })
 
+/** Des de la llista, obre un xat nou i envia un missatge. */
+async function enviaEnUnXatNou(u: ReturnType<typeof userEvent.setup>, missatge: string) {
+  await u.press(await screen.findByRole('button', { name: 'Xat nou' }))
+  await u.type(await screen.findByLabelText('Missatge'), missatge)
+  await u.press(screen.getByRole('button', { name: 'Envia' }))
+}
+
 test('un enllaç invàlid es rebutja', async () => {
   const u = await obre('/xat')
-  await u.type(await screen.findByLabelText('Enllaç d’Instagram, TikTok o X'), 'https://example.com/a')
-  await u.press(screen.getByRole('button', { name: 'Envia' }))
-  expect(screen.getByText(/Enganxa un enllaç/)).toBeOnTheScreen()
+  await enviaEnUnXatNou(u, 'https://example.com/a')
+  expect(screen.getByText(/ha d’incloure un enllaç/)).toBeOnTheScreen()
   expect(enviaments).toHaveLength(0)
 })
 
-test('un enviament passa per tots els estats i apareix al Menú', async () => {
+test('un enviament passa per tots els estats, queda a la llista de xats i apareix al Menú', async () => {
   const u = await obre('/xat')
-  await u.type(await screen.findByLabelText('Enllaç d’Instagram, TikTok o X'), 'https://instagram.com/reel/x')
-  await u.press(screen.getByRole('button', { name: 'Envia' }))
+  await enviaEnUnXatNou(u, 'És veritat? https://instagram.com/reel/x')
   expect(await screen.findByText('Enviat')).toBeOnTheScreen()
+  // El missatge es veu al mateix xat i la caixa queda buida.
+  expect(screen.getByText('https://instagram.com/reel/x')).toBeOnTheScreen()
+  expect(screen.getByLabelText('Missatge').props.value).toBe('')
+  expect(enviaments[0]).toMatchObject({ enllac: 'https://instagram.com/reel/x', comentari: 'És veritat?' })
   avanca()
   expect(await screen.findByText('En revisió', {}, { timeout: 4000 })).toBeOnTheScreen()
   avanca()
   expect(await screen.findByText('Revisat', {}, { timeout: 4000 })).toBeOnTheScreen()
+  await u.press(screen.getByRole('button', { name: 'Tanca' }))
+  expect(await screen.findByRole('button', { name: /Obre el xat: Afirmació nou/ })).toBeOnTheScreen()
   await u.press(screen.getByRole('button', { name: /^Menú/ }))
   expect(await screen.findByText('Afirmació nou')).toBeOnTheScreen()
 }, 30000)

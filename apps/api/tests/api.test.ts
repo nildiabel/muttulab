@@ -63,6 +63,13 @@ describe('enviaments', () => {
     expect(posts[0]!.id).toBe(fet.resposta!.postId)
     expect(JSON.stringify(await get(`/posts/${fet.resposta!.postId}`))).not.toMatch(/reel\/prova|comentari privat/)
   })
+  it('es pot continuar una conversa, però no una que no existeix', async () => {
+    const primer = (await envia('https://x.com/prova/status/1')).json<Enviament>()
+    const enviaA = (conversa: string) =>
+      app.inject({ method: 'POST', url: '/submissions', payload: { enllac: 'https://x.com/prova/status/2', conversa } })
+    expect((await enviaA(primer.conversa)).json<Enviament>().conversa).toBe(primer.conversa)
+    expect((await enviaA('res')).statusCode).toBe(404)
+  })
   it('reiniciar torna a l’estat inicial, només en desenvolupament', async () => {
     await envia('https://x.com/prova/status/1')
     expect((await app.inject({ method: 'POST', url: '/dev/reset' })).statusCode).toBe(200)

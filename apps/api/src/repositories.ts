@@ -6,6 +6,7 @@ import { FitxerCriteris, PostDesat, Trajecte, type Plataforma } from './models.t
 /** Un enviament tal com es guarda. L'estat no es desa: es calcula pel temps transcorregut. */
 export interface EnviamentDesat {
   id: string
+  conversa: string
   plataforma: Plataforma
   enllac: string
   comentari: string

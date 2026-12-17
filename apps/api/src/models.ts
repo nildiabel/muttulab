@@ -35,9 +35,12 @@ export const EstatEnviament = z.enum(['enviat', 'en-revisio', 'revisat'])
 export const NouEnviament = z.object({
   enllac: z.string().trim().max(500),
   comentari: z.string().trim().max(500).default(''),
+  /** Per afegir l'enllaç a una conversa ja oberta. */
+  conversa: z.string().max(100).optional(),
 })
 export const Enviament = z.object({
   id: z.string(),
+  conversa: z.string(),
   plataforma: Plataforma,
   enllac: z.string(),
   comentari: z.string(),

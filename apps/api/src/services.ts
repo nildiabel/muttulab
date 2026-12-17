@@ -56,6 +56,7 @@ export class Servei {
     const estat = this.estat(e)
     return {
       id: e.id,
+      conversa: e.conversa,
       plataforma: e.plataforma,
       enllac: e.enllac,
       comentari: e.comentari,
@@ -95,7 +96,7 @@ export class Servei {
     if (!e) throw new ErrorPeticio(404, 'enviament-no-trobat')
     return this.presenta(e)
   }
-  async envia({ enllac, comentari = '' }: NouEnviament): Promise<Enviament> {
+  async envia({ enllac, comentari = '', conversa }: NouEnviament): Promise<Enviament> {
     const a = analitzaEnllac(enllac)
     if (!a) throw new ErrorPeticio(400, 'enllac-no-valid')
     // El contingut de l'enllaç no es mira mai. La resposta és sempre un cas fictici, per no
@@ -103,13 +104,15 @@ export class Servei {
     const casos = await this.posts.casos()
     const n = (await this.enviaments.tots()).length
     const id = randomUUID()
+    if (conversa && !(await this.enviaments.tots()).some((x) => x.conversa === conversa))
+      throw new ErrorPeticio(404, 'conversa-no-trobada')
     const cas = {
       ...casos[n % casos.length]!,
       id: `enviament-${id}`,
       plataforma: a.plataforma,
       data: new Date(this.ara()).toISOString().slice(0, 10),
     }
-    const e: EnviamentDesat = { id, ...a, comentari, creat: this.ara(), cas }
+    const e: EnviamentDesat = { id, conversa: conversa ?? id, ...a, comentari, creat: this.ara(), cas }
     await this.enviaments.afegeix(e)
     return this.presenta(e)
   }
