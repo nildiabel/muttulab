@@ -30,6 +30,8 @@ export default function Pestanyes() {
           key={name}
           name={name}
           options={{
+            // La capçalera amb el nom només surt al Menú.
+            headerShown: name === 'index',
             title,
             tabBarIcon: ({ color, size }) => <Ionicons name={icona} color={color as string} size={size} />,
           }}

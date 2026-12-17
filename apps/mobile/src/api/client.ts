@@ -57,6 +57,10 @@ export function useEnvia() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (e: NouEnviament) => demana<Enviament>('/submissions', e),
-    onSuccess: () => client.invalidateQueries({ queryKey: ['enviaments'] }),
+    // El missatge entra a la llista tan bon punt l'API respon, sense esperar una altra consulta.
+    onSuccess: (nou) => {
+      client.setQueryData<Enviament[]>(['enviaments'], (abans = []) => [nou, ...abans.filter((e) => e.id !== nou.id)])
+      void client.invalidateQueries({ queryKey: ['enviaments'] })
+    },
   })
 }

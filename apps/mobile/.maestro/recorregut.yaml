@@ -7,7 +7,7 @@ appId: ${APP}
 - launchApp
 - openLink: ${URL}
 - extendedWaitUntil:
-    visible: 'Benvinguda a uvibe'
+    visible: 'Benvinguda a Uvibe'
     timeout: 60000
 - tapOn: '.*16 anys.*'
 - tapOn: 'Comença el test'
@@ -31,7 +31,9 @@ appId: ${APP}
 - tapOn: 'Mapa.*'
 - assertVisible: 'Trajecte'
 - tapOn: 'Xat.*'
+- tapOn: 'Xat nou'
 - assertVisible: 'Equip de dermatòlegs i científics'
+- tapOn: 'Tanca'
 - tapOn: 'Perfil.*'
 - tapOn: 'Obre el sensor UV.*'
 - assertVisible: 'Sensor UV'
